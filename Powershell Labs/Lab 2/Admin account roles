@@ -1,0 +1,45 @@
+Lab 2: Admin role review
+Problem
+
+Accounts with admin roles can do serious damage if compromised. Each one needs an owner and a reason.
+
+What I built
+
+A read-only PowerShell script that uses Microsoft Graph to list each active directory role and its members.
+
+Get roles → get members of each → show role and name
+
+Requirements
+A test tenant
+PowerShell and the Microsoft Graph module
+RoleManagement.Read.Directory and User.Read.All (admin consent)
+How to run
+powershell
+.\Get-AdminRoleMembers.ps1
+Finding
+
+A generic test account held Global Administrator, one of 3 accounts with that role.
+
+Risk: if that account were compromised, the attacker would control the whole tenant.
+
+Action
+Confirmed which other accounts held Global Administrator.
+Removed the role from the test account in the Entra admin center.
+Result
+	Global Administrators
+Before	3
+After	2
+
+Sample output after the change (names replaced):
+
+text
+Role                    Member
+----                    ------
+Global Administrator    RootAccount
+Global Administrator    Admin1
+Intune Administrator    Admin2
+Security Administrator  Admin3
+Limitations
+Shows active assignments only, not eligible assignments in PIM.
+Lists direct members; does not expand group membership.
+Does not check MFA.
