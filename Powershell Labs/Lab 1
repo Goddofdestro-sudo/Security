@@ -1,0 +1,34 @@
+Problem
+
+Guest invitations that are never accepted leave unused accounts in a tenant. Someone should review them.
+
+What I built
+
+A read-only PowerShell script that uses Microsoft Graph to list guests whose invitation is still pending after a set number of days (default 90).
+
+Get guests → filter pending and old → select useful columns
+
+Requirements
+A test tenant
+PowerShell and the Microsoft Graph module: Install-Module Microsoft.Graph -Scope CurrentUser
+The User.Read.All permission (admin consent)
+How to run
+powershell
+.\Get-StaleGuests.ps1 -Days 90
+Testing
+Test	Expected	Result
+-Days 90 with a guest invited that day	Nothing returned	Passed
+-Days 0	The test guest returned	Passed
+
+Sample output (name replaced):
+
+text
+DisplayName  CreatedDateTime         ExternalUserState
+-----------  ---------------         -----------------
+Guest01      29/12/2026 11:17:25 AM  PendingAcceptance
+What broke and what I learned
+UserType came back blank: Graph returns only default properties unless you ask with -Property.
+The last sign-in query failed with 403: the tenant has no Entra ID P1 licence. I used invitation status instead.
+Limitations
+Does not check last sign-in, so guests who accepted and then stopped using the account are missed.
+Age is measured from account creation, so a re-sent invitation does not reset it.
