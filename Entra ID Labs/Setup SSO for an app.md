@@ -1,4 +1,4 @@
-<img width="917" height="216" alt="image" src="https://github.com/user-attachments/assets/66df98ed-90cd-4786-b2ba-6dbdd1a9202e" />**Lab 4: SAML single sign-on with Microsoft Entra ID**
+**Lab 4: SAML single sign-on with Microsoft Entra ID**
 
 ## Goal
 Configure SAML SSO for a test app, control who can use it, and troubleshoot a failed sign-in.
