@@ -35,7 +35,7 @@ User assigned the SSO should be able to login using SSO.
 Any user that are not assigned should get an error message.
 
 1. SSO-allowed: Signing using the user who has been assigned SSO login.
-<img width="428" height="364" alt="image" src="https://github.com/user-attachments/assets/74cce734-1292-4000-95fa-41ce846dbe68" />
+
 <img width="378" height="160" alt="image" src="https://github.com/user-attachments/assets/2e844761-dbe1-4be5-a34c-c6b3ca805a24" />
 
    
