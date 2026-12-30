@@ -50,7 +50,7 @@ Any user that are not assigned should get an error message.
 ## What broke and how I fixed it
 Sticking point: finding the Microsoft Entra Identifier and Logout URL for the app side. They are in the "Set up Microsoft Entra SAML Toolkit" section of the Single sign-on page.
 
-Findings.
+# Findings.
 1. What does Entra ID send to the app?
    -Entra send an SAML response that contains a signature. It contains the info about the user and the duration.
 2. How does the app know it can trust it?
