@@ -6,6 +6,7 @@ Used Claude to create a python app which I registered in Entra ID and configured
 Protect a web page with single sign-on using OIDC. Only a signed-in user can load the protected photo.
 
 **Sign in flow:**
+
 <img width="330" height="206" alt="image" src="https://github.com/user-attachments/assets/f1bab862-7e23-40c1-8642-c988874f4127" />
 
 # Step 1
